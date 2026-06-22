@@ -9,6 +9,7 @@ const I18N = {
     // Nav
     nav_plugins: 'Plugins & Skills', nav_templates: 'Templates',
     nav_mcp: 'MCP Servers', nav_academy: 'Claw Academy', nav_submit: '+ Submit Item',
+    meta_desc: 'Discover the ultimate directory of extensions, templates, and Model Context Protocol (MCP) integrations for OpenClaw. Build self-hosted, persistent AI workers locally or on VPS.',
     pillar_plugins: 'Plugins & Skills', pillar_templates: 'Templates', pillar_mcp: 'MCP Servers',
     // Hero
     hero_badge_pre: 'Ecosystem Portal · ', hero_badge_suf: ' items listed',
@@ -80,6 +81,7 @@ const I18N = {
     contact_email: 'Send Email',
     contact_telegram: 'Telegram Direct',
     contact_wechat: 'WeChat Contact',
+    contact_x: 'X / Twitter Direct',
     telegram_qr_tip: 'Scan to connect on Telegram',
     wechat_qr_tip: 'Scan to connect on WeChat',
     offer_form_title: 'Make an Online Offer',
@@ -93,6 +95,7 @@ const I18N = {
     // Nav
     nav_plugins: '插件与技能', nav_templates: '配置模版',
     nav_mcp: 'MCP 服务', nav_academy: 'Claw 学院', nav_submit: '+ 提交扩展',
+    meta_desc: '一站式探索 OpenClaw 守护程序和自主 AI 代理插件、模版及模型上下文协议 (MCP) 集成。在本地或 VPS 快速搭建 24 小时在线的 AI 助手。',
     pillar_plugins: '插件与技能', pillar_templates: '配置模版', pillar_mcp: 'MCP 服务',
     // Hero
     hero_badge_pre: '生态服务中心 · 已收录 ', hero_badge_suf: ' 项扩展',
@@ -164,6 +167,7 @@ const I18N = {
     contact_email: '发送电子邮件',
     contact_telegram: 'Telegram 直达',
     contact_wechat: '微信联系',
+    contact_x: 'X / Twitter 直达',
     telegram_qr_tip: '扫码添加 Telegram 好友洽谈',
     wechat_qr_tip: '扫码添加微信好友洽谈',
     offer_form_title: '提交您的意向价格',
@@ -409,7 +413,50 @@ function setLang(lang) {
 
   // Update page title
   document.getElementById('pageTitle').textContent = t('meta_title');
-  document.getElementById('pageDesc').setAttribute('content', t('meta_desc') || t('hero_desc'));
+  document.getElementById('pageDesc').setAttribute('content', t('meta_desc'));
+
+  // Update dynamic canonical URL
+  const currentUrl = window.location.origin + window.location.pathname;
+  const canonicalEl = document.getElementById('canonicalLink');
+  if (canonicalEl) {
+    canonicalEl.setAttribute('href', currentUrl);
+  }
+
+  // Update OpenGraph & Twitter tags
+  const setMeta = (property, value) => {
+    let el = document.querySelector(`meta[property="${property}"]`) || document.querySelector(`meta[name="${property}"]`);
+    if (el) {
+      el.setAttribute('content', value);
+    }
+  };
+  setMeta('og:title', t('meta_title'));
+  setMeta('og:description', t('meta_desc'));
+  setMeta('og:url', currentUrl);
+  setMeta('twitter:title', t('meta_title'));
+  setMeta('twitter:description', t('meta_desc'));
+
+  // Update JSON-LD Structured Data
+  let ldJsonEl = document.getElementById('ldJsonSchema');
+  if (!ldJsonEl) {
+    ldJsonEl = document.createElement('script');
+    ldJsonEl.id = 'ldJsonSchema';
+    ldJsonEl.type = 'application/ld+json';
+    document.head.appendChild(ldJsonEl);
+  }
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": brandName,
+    "url": currentUrl,
+    "description": t('meta_desc'),
+    "inLanguage": lang === 'zh' ? 'zh-CN' : 'en-US',
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": currentUrl + "?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  };
+  ldJsonEl.textContent = JSON.stringify(schemaData, null, 2);
 
   // Update buttons state
   document.getElementById('btnEn').classList.toggle('active', lang === 'en');

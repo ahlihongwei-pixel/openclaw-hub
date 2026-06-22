@@ -30,6 +30,11 @@ html {
   scroll-behavior: smooth;
 }
 
+a, a:link, a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -179,7 +184,9 @@ body {
   justify-content: center;
 }
 
-.nav-link {
+.nav-link,
+.nav-link:link,
+.nav-link:visited {
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 14.5px;
@@ -189,17 +196,21 @@ body {
   transition: all 0.2s;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link:active {
   color: var(--accent);
   background: rgba(0, 240, 255, 0.05);
 }
 
-.nav-sale-link {
+.nav-sale-link,
+.nav-sale-link:link,
+.nav-sale-link:visited {
   color: var(--accent-purple);
   font-weight: 600;
 }
 
-.nav-sale-link:hover {
+.nav-sale-link:hover,
+.nav-sale-link:active {
   color: #fff;
   background: rgba(191, 90, 242, 0.15);
 }
@@ -1380,6 +1391,7 @@ body {
 .email-btn:hover { border-color: rgba(255, 255, 255, 0.2); }
 .telegram-btn:hover { border-color: #24a1de; box-shadow: 0 0 10px rgba(36, 161, 222, 0.2); }
 .wechat-btn:hover { border-color: #07c160; box-shadow: 0 0 10px rgba(7, 193, 96, 0.2); }
+.twitter-btn:hover { border-color: #1da1f2; box-shadow: 0 0 10px rgba(29, 161, 242, 0.2); }
 
 .btn-icon {
   font-size: 20px;
