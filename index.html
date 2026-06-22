@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">ClawBox.fun — The OpenClaw AI Agent Hub</title>
+  <meta name="description" id="pageDesc" content="Discover plugins, MCP integrations, templates, and video guides for the OpenClaw self-hosted AI agent framework." />
+  <meta name="keywords" content="OpenClaw, AI agents, LLM bot, self-hosted AI, Telegram agent, Slack bot, MCP server, AI workflows" />
+  <meta property="og:title" content="ClawBox.fun — The OpenClaw AI Agent Hub" />
+  <meta property="og:description" content="Discover plugins, templates, and tutorials for the OpenClaw AI agent framework." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://clawbox.fun" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SALE ANNOUNCEMENT BANNER ===== -->
+  <div class="sale-banner" id="saleBanner" onclick="openSaleModal()">
+    <div class="sale-banner-content container">
+      <span class="sale-banner-tag" data-i18n="sale_banner_tag">DOMAIN PORTFOLIO FOR SALE</span>
+      <span class="sale-banner-text" data-i18n="sale_banner_text">🔥 Premium OpenClaw Domains (imclaw.xyz, clawbox.fun, imclawd.com, immolty.com) & Bilingual Portal For Sale! Click for details →</span>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#" class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">ClawBox<span class="logo-dot">.fun</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#categories" class="nav-link" onclick="switchPillar('plugin')" data-i18n="nav_plugins">Plugins & Skills</a>
+        <a href="#categories" class="nav-link" onclick="switchPillar('template')" data-i18n="nav_templates">Templates</a>
+        <a href="#categories" class="nav-link" onclick="switchPillar('mcp')" data-i18n="nav_mcp">MCP Servers</a>
+        <a href="#academy" class="nav-link" data-i18n="nav_academy">Claw Academy</a>
+        <a href="javascript:void(0)" class="nav-link nav-sale-link" onclick="openSaleModal()" data-i18n="nav_buy_site">💎 Buy Site</a>
+      </div>
+      <div class="nav-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+          <span class="lang-divider">|</span>
+          <button class="lang-btn" id="btnZh" onclick="setLang('zh')">中文</button>
+        </div>
+        <button class="btn-submit" onclick="document.getElementById('submitModal').style.display='flex'" data-i18n="nav_submit">+ Submit Item</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#categories" onclick="switchPillar('plugin');document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_plugins">Plugins & Skills</a>
+      <a href="#categories" onclick="switchPillar('template');document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_templates">Templates</a>
+      <a href="#categories" onclick="switchPillar('mcp');document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_mcp">MCP Servers</a>
+      <a href="#academy" onclick="document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_academy">Claw Academy</a>
+      <a href="javascript:void(0)" onclick="openSaleModal();document.getElementById('mobileMenu').classList.remove('open')" data-i18n="nav_buy_site" class="nav-sale-link">💎 Buy Site</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span id="heroBadgeText" data-i18n="hero_badge_pre">Ecosystem Portal · </span>
+        <span id="totalCount">12</span>
+        <span data-i18n="hero_badge_suf"> items listed</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_1">Empower Your</span>
+        <span class="gradient-text" data-i18n="hero_title_2">OpenClaw Agents</span><br />
+        <span data-i18n="hero_title_3">With Plugins & Guides</span>
+      </h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Discover the ultimate directory of extensions, templates, and Model Context Protocol (MCP) integrations for OpenClaw. Build self-hosted, persistent AI workers locally or on VPS.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <form id="searchForm" onsubmit="handleSearchSubmit(event)">
+          <div class="search-input-container">
+            <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Search templates, plugins, e.g. SQLite, Telegram, Webhook..." />
+            <button type="submit" class="search-btn" data-i18n="search_btn">Search</button>
+          </div>
+        </form>
+        <div class="search-hot">
+          <span data-i18n="search_hot">Trending:</span>
+          <span class="hot-tag" onclick="setHotSearch('Telegram')">Telegram</span>
+          <span class="hot-tag" onclick="setHotSearch('SQLite')">SQLite</span>
+          <span class="hot-tag" onclick="setHotSearch('Shell')">Shell</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN DIRECTORY SECTION ===== -->
+  <section class="container" id="categories">
+    <!-- Pillar Switcher -->
+    <div class="pillar-switcher-container">
+      <div class="pillar-switcher">
+        <button class="pillar-btn active" data-pillar="plugin" onclick="switchPillar('plugin')" data-i18n="pillar_plugins">Plugins & Skills</button>
+        <button class="pillar-btn" data-pillar="template" onclick="switchPillar('template')" data-i18n="pillar_templates">Templates</button>
+        <button class="pillar-btn" data-pillar="mcp" onclick="switchPillar('mcp')" data-i18n="pillar_mcp">MCP Servers</button>
+      </div>
+    </div>
+
+    <div class="layout-grid">
+      <!-- Sidebar Categories -->
+      <aside class="sidebar">
+        <h4 class="sidebar-title" data-i18n="sidebar_title">Categories</h4>
+        <div class="categories-list" id="categoriesGrid">
+          <!-- Dynamically populated categories -->
+        </div>
+      </aside>
+
+      <!-- Main Shelf Items -->
+      <main class="main-shelf">
+        <div class="shelf-header">
+          <div class="shelf-title-area">
+            <h3 class="shelf-title" id="toolsSectionTitle" data-i18n="pillar_plugins">Plugins & Skills</h3>
+            <span class="shelf-subtitle" id="shelfCountText"></span>
+          </div>
+          <div class="shelf-controls">
+            <!-- Pricing filter tabs -->
+            <div class="pricing-tabs">
+              <button class="price-tab active" data-filter="all" onclick="setFilter('all')" data-i18n="filter_all">All</button>
+              <button class="price-tab" data-filter="free" onclick="setFilter('free')" data-i18n="filter_free">Free</button>
+              <button class="price-tab" data-filter="freemium" onclick="setFilter('freemium')" data-i18n="filter_freemium">Freemium</button>
+            </div>
+            <!-- Sorting dropdown -->
+            <select class="sort-select" id="sortSelect" onchange="handleSortChange(this.value)">
+              <option value="featured" data-i18n="sort_featured">Featured</option>
+              <option value="rating" data-i18n="sort_rating">Rating</option>
+              <option value="name" data-i18n="sort_name">Name</option>
+              <option value="newest" data-i18n="sort_newest">Newest</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid Cards -->
+        <div class="tools-grid" id="toolsGrid">
+          <!-- Dynamically populated items -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-icon">📭</div>
+          <div class="empty-title" data-i18n="empty_title">No items found</div>
+          <div class="empty-desc" data-i18n="empty_desc">Try checking spelling or use different keywords</div>
+        </div>
+
+        <!-- Load More -->
+        <div class="load-more-container" id="loadMoreContainer">
+          <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()" data-i18n="load_more">Load More</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ===== ACADEMY SECTION ===== -->
+  <section class="academy-section" id="academy">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title gradient-text" data-i18n="tut_title">Claw Academy</h2>
+        <p class="section-desc" data-i18n="tut_desc">Bilingual video guides and step-by-step masterclasses to build OpenClaw agents locally or on a VPS.</p>
+      </div>
+
+      <div class="tutorial-tabs" id="tutorialTabs">
+        <!-- Dynamically populated video tabs -->
+      </div>
+
+      <div class="tutorials-grid" id="tutorialsGrid">
+        <!-- Dynamically populated video list -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box">
+        <div class="newsletter-left">
+          <h3 data-i18n="nl_title">OpenClaw Ecosystem Updates</h3>
+          <p data-i18n="nl_desc">Get the latest plugins, templates, and agent hacks delivered directly to your inbox.</p>
+        </div>
+        <div class="newsletter-right">
+          <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+            <input type="email" id="emailInput" class="newsletter-input" data-i18n-placeholder="nl_placeholder" placeholder="Enter your email address" required />
+            <button type="submit" class="newsletter-btn" data-i18n="nl_btn">Subscribe Free</button>
+          </form>
+          <p class="newsletter-privacy" data-i18n="nl_privacy">📧 Weekly digests, unsubscribe anytime</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">ClawBox<span class="logo-dot">.fun</span></span>
+          </a>
+          <p class="footer-desc" data-i18n="footer_desc">The complete developer workspace and directory for hosting, configuring, and building OpenClaw AI Agents.</p>
+          <div class="footer-social">
+            <a href="https://x.com/hflihongwei" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X/Twitter">𝕏</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer_col1">Ecosystem</h4>
+          <ul class="footer-links">
+            <li><a href="#categories" onclick="switchPillar('plugin')" data-i18n="nav_plugins">Plugins & Skills</a></li>
+            <li><a href="#categories" onclick="switchPillar('template')" data-i18n="nav_templates">Templates</a></li>
+            <li><a href="#categories" onclick="switchPillar('mcp')" data-i18n="nav_mcp">MCP Servers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer_col2">Support</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="document.getElementById('submitModal').style.display='flex'" data-i18n="footer_submit">Submit Extension</a></li>
+            <li><a href="javascript:void(0)" onclick="openSaleModal()" data-i18n="nav_buy_site">Acquire Brand Package</a></li>
+            <li><a href="mailto:ahlihongwei@gmail.com">Contact Owner</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title" data-i18n="footer_col3">Top Frameworks</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/braveclaw/openclaw" target="_blank">OpenClaw Framework</a></li>
+            <li><a href="https://modelcontextprotocol.io" target="_blank">Model Context Protocol</a></li>
+            <li><a href="https://github.com/ahlihongwei-pixel/copilots-top" target="_blank">Copilots Directory</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 <span class="footer-copyright-brand">ClawBox.fun</span> · <span data-i18n="footer_tagline">The OpenClaw Ecosystem Hub</span></p>
+        <p class="footer-icp" data-i18n="footer_focus">Focused on autonomous software workers</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== TOOL DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="toolModal" onclick="closeToolModal(event)">
+    <div class="modal-card" id="toolModalCard">
+      <button class="modal-close" onclick="closeModal('toolModal')">✕</button>
+      <div id="toolModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== VIDEO LIGHTBOX MODAL ===== -->
+  <div class="modal-overlay" id="videoModal" onclick="closeVideoModal(event)">
+    <div class="modal-card modal-video" id="videoModalCard">
+      <button class="modal-close" onclick="closeVideoModal()">✕</button>
+      <div class="modal-video-container">
+        <div class="modal-video-main">
+          <div class="modal-video-player" id="videoModalContent"></div>
+          <div class="modal-video-info" id="videoModalInfo"></div>
+        </div>
+        <div class="modal-video-sidebar">
+          <h4 class="sidebar-title" id="playlistTitle" data-i18n="playlist_title">Topic Playlist</h4>
+          <div class="sidebar-playlist" id="videoModalSidebar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WEBSITE SALE MODAL ===== -->
+  <div class="modal-overlay" id="saleModal" onclick="closeSaleModal(event)">
+    <div class="modal-card modal-sale">
+      <button class="modal-close" onclick="closeModal('saleModal')">✕</button>
+      <div class="modal-sale-container">
+        <!-- Left Column: Valuation & Deliverables -->
+        <div class="modal-sale-left">
+          <h2 class="modal-title gradient-text" data-i18n="sale_modal_title">OpenClaw Asset Package For Sale</h2>
+          <p class="modal-subtitle" data-i18n="sale_modal_subtitle">Acquire clawbox.fun - The ultimate ecosystem portal and turnkey bilingual hub for self-hosted AI workers & OpenClaw agents.</p>
+          
+          <div class="sale-benefits-section">
+            <h3 class="sale-section-title" data-i18n="sale_benefits_title">Why This Asset Package?</h3>
+            <ul class="sale-benefits-list">
+              <li>
+                <span class="benefit-icon">🎯</span>
+                <div class="benefit-content">
+                  <strong data-i18n="benefit_1_title">Premium Developer Domains</strong>
+                  <p data-i18n="benefit_1_desc">Includes four highly memorable, developer-focused AI brand domains: clawbox.fun (active ecosystem portal), imclaw.xyz (personal developer workspace), imclawd.com (daemon / hosting runner), and immolty.com.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon">⚡</span>
+                <div class="benefit-content">
+                  <strong data-i18n="benefit_2_title">Bilingual Directory Framework</strong>
+                  <p data-i18n="benefit_2_desc">High-speed, clean vanilla HTML/CSS/JS codebase (EN/ZH). Perfect SEO tags and responsiveness for mobile & desktop.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon">⚙️</span>
+                <div class="benefit-content">
+                  <strong data-i18n="benefit_3_title">Ready-to-Use UI Infrastructure</strong>
+                  <p data-i18n="benefit_3_desc">Built-in search engine, category shelf tags, custom YouTube tutorial playlist panel, and automated lead generation form via email hook.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sale-assets-section">
+            <h3 class="sale-section-title" data-i18n="sale_assets_title">Included Assets Checklist</h3>
+            <div class="sale-assets-grid">
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_1">Domain "clawbox.fun" ownership transfer</span></div>
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_2">Domain "imclaw.xyz" ownership transfer</span></div>
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_3">Domain "imclawd.com" ownership transfer</span></div>
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_4">Domain "immolty.com" ownership transfer</span></div>
+              <div class="asset-item"><span class="asset-check">✓</span> <span data-i18n="asset_5">Bilingual directory system frontend source code</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact & Form -->
+        <div class="modal-sale-right">
+          <div class="contact-matrix-card">
+            <h3 class="sale-section-title" data-i18n="contact_title">Direct Contact Owner</h3>
+            <div class="contact-buttons">
+              <a href="mailto:ahlihongwei@gmail.com?subject=Inquiry%20about%20OpenClaw%20Domain%20Portfolio" class="contact-btn email-btn">
+                <span class="btn-icon">📧</span>
+                <div class="contact-btn-info">
+                  <span class="btn-label" data-i18n="contact_email">Send Email</span>
+                  <span class="btn-val">ahlihongwei@gmail.com</span>
+                </div>
+              </a>
+              <a href="https://t.me/BRANDOLEECN" target="_blank" rel="noopener noreferrer" class="contact-btn telegram-btn">
+                <span class="btn-icon">✈️</span>
+                <div class="contact-btn-info">
+                  <span class="btn-label" data-i18n="contact_telegram">Telegram Direct</span>
+                  <span class="btn-val">@BRANDOLEECN</span>
+                </div>
+                <div class="qr-popover">
+                  <img src="telegram_qr.png" alt="Telegram QR Code" class="wechat-qr-img" />
+                  <span class="qr-tip" data-i18n="telegram_qr_tip">Scan to connect on Telegram</span>
+                </div>
+              </a>
+              <div class="contact-btn wechat-btn">
+                <span class="btn-icon">💬</span>
+                <div class="contact-btn-info">
+                  <span class="btn-label" data-i18n="contact_wechat">WeChat Contact</span>
+                  <span class="btn-val">Hover for QR Code</span>
+                </div>
+                <div class="qr-popover">
+                  <img src="wechat_qr.png" alt="WeChat QR Code" class="wechat-qr-img" />
+                  <span class="qr-tip" data-i18n="wechat_qr_tip">Scan to connect on WeChat</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Valuation Submission Form -->
+          <div class="offer-card">
+            <h3 class="sale-section-title" data-i18n="offer_form_title">Make an Online Offer</h3>
+            <form id="offerForm" class="offer-form" onsubmit="handleOfferSubmit(event)">
+              <div class="form-group">
+                <label for="offerName" data-i18n="offer_name">Your Name *</label>
+                <input type="text" id="offerName" class="form-input" required placeholder="e.g. John Doe" />
+              </div>
+              <div class="form-group">
+                <label for="offerEmail" data-i18n="offer_email">Your Contact Email *</label>
+                <input type="email" id="offerEmail" class="form-input" required placeholder="e.g. john@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="offerPrice" data-i18n="offer_price">Offer Price (USD) *</label>
+                <input type="number" id="offerPrice" class="form-input" required min="1" placeholder="e.g. 500" />
+              </div>
+              <div class="form-group">
+                <label for="offerMessage" data-i18n="offer_message">Message / Questions (optional)</label>
+                <textarea id="offerMessage" class="form-input" rows="3" placeholder="Any specific requirements..."></textarea>
+              </div>
+              <button type="submit" class="glow-button btn-form-submit" data-i18n="offer_submit_btn">Submit Offer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUBMIT ITEM MODAL ===== -->
+  <div class="modal-overlay" id="submitModal" onclick="closeToolModal(event)">
+    <div class="modal-card modal-submit">
+      <button class="modal-close" onclick="closeModal('submitModal')">✕</button>
+      <div class="modal-submit-layout">
+        <h3 data-i18n="submit_title">Submit an OpenClaw Extension</h3>
+        <p data-i18n="submit_desc">Created a useful plugin, template, or MCP integration for OpenClaw? Submit it to share with the developer community!</p>
+        <form class="offer-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label data-i18n="submit_name">Extension Name *</label>
+            <input type="text" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="submit_url">Repository or Website URL *</label>
+            <input type="url" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label data-i18n="submit_cat">Category *</label>
+            <select class="form-input" required>
+              <option value="plugin" data-i18n="pillar_plugins">Plugins & Skills</option>
+              <option value="template" data-i18n="pillar_templates">Templates</option>
+              <option value="mcp" data-i18n="pillar_mcp">MCP Servers</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="submit_desc_label">Brief Description *</label>
+            <textarea class="form-input" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label data-i18n="submit_email">Your Email (optional)</label>
+            <input type="email" class="form-input" />
+          </div>
+          <button type="submit" class="glow-button btn-form-submit" data-i18n="submit_btn">Submit for Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST WRAPPER ===== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">
+    ▲
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
